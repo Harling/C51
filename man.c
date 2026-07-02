@@ -7,18 +7,25 @@ void Delay500ms(void)
 {
     uint i,j;
     for(i=500; i>0; i--)
-        for(j=880; j>0; j--);
+        for(j=110; j>0; j--);
 }
+
 
 void main(void)
 {
     uchar num;
     while(1)
     {
-        // 循环移位，依次点亮D1~D8
+        // 左→右
         for(num = 0; num < 8; num++)
         {
-            P2 = ~(1 << num);  // 取反：1左移后取反，对应引脚输出低电平点亮
+            P2 = ~(1 << num);
+            Delay500ms();
+        }
+        // 右→左
+        for(num = 6; num > 0; num--)
+        {
+            P2 = ~(1 << num);
             Delay500ms();
         }
     }

@@ -1,4 +1,4 @@
-BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    07/02/2026  11:33:55  PAGE 1
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    07/02/2026  15:06:38  PAGE 1
 
 
 BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
@@ -27,9 +27,9 @@ LINK MAP OF MODULE:  .\Objects\EP01 (?C_STARTUP)
             * * * * * * *   C O D E   M E M O R Y   * * * * * * *
             CODE    0000H     0003H     ABSOLUTE     
                     0003H     07FDH                  *** GAP ***
-            CODE    0800H     001BH     UNIT         ?PR?DELAY500MS?MAN
-            CODE    081BH     0019H     UNIT         ?PR?MAIN?MAN
-            CODE    0834H     000CH     UNIT         ?C_C51STARTUP
+            CODE    0800H     0033H     UNIT         ?PR?MAIN?MAN
+            CODE    0833H     001BH     UNIT         ?PR?DELAY500MS?MAN
+            CODE    084EH     000CH     UNIT         ?C_C51STARTUP
 
 
 
@@ -53,20 +53,20 @@ SYMBOL TABLE OF MODULE:  .\Objects\EP01 (?C_STARTUP)
   ----------------------------------
 
   -------         MODULE        ?C_STARTUP
-  C:0834H         SEGMENT       ?C_C51STARTUP
+  C:084EH         SEGMENT       ?C_C51STARTUP
   I:0008H         SEGMENT       ?STACK
   C:0000H         PUBLIC        ?C_STARTUP
   D:00E0H         SYMBOL        ACC
   D:00F0H         SYMBOL        B
   D:0083H         SYMBOL        DPH
-BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  07/02/2026  11:33:55  PAGE 2
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  07/02/2026  15:06:38  PAGE 2
 
 
   D:0082H         SYMBOL        DPL
   N:0000H         SYMBOL        IBPSTACK
   N:0100H         SYMBOL        IBPSTACKTOP
   N:0080H         SYMBOL        IDATALEN
-  C:0837H         SYMBOL        IDATALOOP
+  C:0851H         SYMBOL        IDATALOOP
   N:0000H         SYMBOL        PBPSTACK
   N:0100H         SYMBOL        PBPSTACKTOP
   N:0000H         SYMBOL        PDATALEN
@@ -75,18 +75,18 @@ SYMBOL TABLE OF MODULE:  .\Objects\EP01 (?C_STARTUP)
   N:0000H         SYMBOL        PPAGEENABLE
   D:00A0H         SYMBOL        PPAGE_SFR
   D:0081H         SYMBOL        SP
-  C:0834H         SYMBOL        STARTUP1
+  C:084EH         SYMBOL        STARTUP1
   N:0000H         SYMBOL        XBPSTACK
   N:0000H         SYMBOL        XBPSTACKTOP
   N:0000H         SYMBOL        XDATALEN
   N:0000H         SYMBOL        XDATASTART
   C:0000H         LINE#         126
-  C:0834H         LINE#         133
-  C:0836H         LINE#         134
-  C:0837H         LINE#         135
-  C:0838H         LINE#         136
-  C:083AH         LINE#         185
-  C:083DH         LINE#         196
+  C:084EH         LINE#         133
+  C:0850H         LINE#         134
+  C:0851H         LINE#         135
+  C:0852H         LINE#         136
+  C:0854H         LINE#         185
+  C:0857H         LINE#         196
   -------         ENDMOD        ?C_STARTUP
 
   -------         MODULE        MAN
@@ -96,45 +96,50 @@ SYMBOL TABLE OF MODULE:  .\Objects\EP01 (?C_STARTUP)
   D:00B0H         PUBLIC        P3
   D:00A8H         PUBLIC        IE
   D:00B8H         PUBLIC        IP
-  C:081BH         PUBLIC        main
+  C:0800H         PUBLIC        main
   D:0098H         PUBLIC        SCON
   D:0088H         PUBLIC        TCON
   D:00C8H         PUBLIC        T2CON
-  C:0800H         PUBLIC        Delay500ms
+  C:0833H         PUBLIC        Delay500ms
   D:00D0H         PUBLIC        PSW
   -------         PROC          DELAY500MS
   -------         DO            
   D:0006H         SYMBOL        i
   D:0004H         SYMBOL        j
   -------         ENDDO         
-  C:0800H         LINE#         6
-  C:0800H         LINE#         7
-  C:0800H         LINE#         9
-  C:0804H         LINE#         10
-  C:081AH         LINE#         11
+  C:0833H         LINE#         6
+  C:0833H         LINE#         7
+  C:0833H         LINE#         9
+  C:0837H         LINE#         10
+  C:084DH         LINE#         11
   -------         ENDPROC       DELAY500MS
   -------         PROC          MAIN
   -------         DO            
   D:0003H         SYMBOL        num
   -------         ENDDO         
-  C:081BH         LINE#         13
-  C:081BH         LINE#         14
-BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  07/02/2026  11:33:55  PAGE 3
+  C:0800H         LINE#         14
+  C:0800H         LINE#         15
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  07/02/2026  15:06:38  PAGE 3
 
 
-  C:081BH         LINE#         16
-  C:081BH         LINE#         17
-  C:081BH         LINE#         19
-  C:081DH         LINE#         20
-  C:081DH         LINE#         21
-  C:082BH         LINE#         22
-  C:082EH         LINE#         23
+  C:0800H         LINE#         17
+  C:0800H         LINE#         18
+  C:0800H         LINE#         20
+  C:0802H         LINE#         21
+  C:0802H         LINE#         22
+  C:0810H         LINE#         23
+  C:0813H         LINE#         24
+  C:0817H         LINE#         26
+  C:081FH         LINE#         27
+  C:081FH         LINE#         28
+  C:082DH         LINE#         29
+  C:0830H         LINE#         30
   -------         ENDPROC       MAIN
   -------         ENDMOD        MAN
 
 ******************************************************************************
-* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0043H BYTE ( 3%) *
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 005DH BYTE ( 4%) *
 ******************************************************************************
 
-Program Size: data=9.0 xdata=0 code=67
+Program Size: data=9.0 xdata=0 code=93
 LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)
