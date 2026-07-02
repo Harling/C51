@@ -1,4 +1,4 @@
-C51 COMPILER V9.60.7.0   MAN                                                               07/02/2026 09:26:27 PAGE 1   
+C51 COMPILER V9.60.7.0   MAN                                                               07/02/2026 11:33:55 PAGE 1   
 
 
 C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAN
@@ -9,21 +9,34 @@ COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE Z:\man.c OPTIMIZE(8,SPEED) BROWS
 line level    source
 
    1          #include <reg52.h>
-   2          
-   3          // D1对应P2.0，定义引脚
-   4          sbit LED1 = P2^0;
-   5          
-   6          void main(void)
+   2          typedef unsigned int uint;
+   3          typedef unsigned char uchar;
+   4          
+   5          // 500ms延时函数 11.0592MHz晶振
+   6          void Delay500ms(void)
    7          {
-   8   1          while(1)   // 死循环，程序持续运行
-   9   1          {
-  10   2              LED1 = 0;  // P2.0输出低电平，D1点亮
-  11   2          }
-  12   1      }
+   8   1          uint i,j;
+   9   1          for(i=500; i>0; i--)
+  10   1              for(j=880; j>0; j--);
+  11   1      }
+  12          
+  13          void main(void)
+  14          {
+  15   1          uchar num;
+  16   1          while(1)
+  17   1          {
+  18   2              // 循环移位，依次点亮D1~D8
+  19   2              for(num = 0; num < 8; num++)
+  20   2              {
+  21   3                  P2 = ~(1 << num);  // 取反：1左移后取反，对应引脚输出低电平点亮
+  22   3                  Delay500ms();
+  23   3              }
+  24   2          }
+  25   1      }
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =      4    ----
+   CODE SIZE        =     52    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----

@@ -1,12 +1,25 @@
 #include <reg52.h>
+typedef unsigned int uint;
+typedef unsigned char uchar;
 
-// D1对应P2.0，定义引脚
-sbit LED1 = P2^0;
+// 500ms延时函数 11.0592MHz晶振
+void Delay500ms(void)
+{
+    uint i,j;
+    for(i=500; i>0; i--)
+        for(j=880; j>0; j--);
+}
 
 void main(void)
 {
-    while(1)   // 死循环，程序持续运行
+    uchar num;
+    while(1)
     {
-        LED1 = 0;  // P2.0输出低电平，D1点亮
+        // 循环移位，依次点亮D1~D8
+        for(num = 0; num < 8; num++)
+        {
+            P2 = ~(1 << num);  // 取反：1左移后取反，对应引脚输出低电平点亮
+            Delay500ms();
+        }
     }
 }
